@@ -16,13 +16,13 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/mongodb/kingfisher"
-rev = "61a2ab66a0b99521f4eb3073af7638e44a055978" # frozen: v1.104.0
+rev = "98b67a0211b9818169cb0c3923619c00dd95c98b" # frozen: v2.20.0
 hooks = [{ id = "kingfisher-auto" }]
 
 [[repos]]
 repo = "https://github.com/zizmorcore/zizmor-pre-commit"
 # rev = "e3eebf65325ccc992422292cb7a4baee967cf815" # frozen: v1.26.1
-rev = "9257c6050c0261b8c57e712f632dc4a8010109a9" # frozen: v1.25.2
+rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8" # frozen: v1.33.1
 hooks = [{ id = "zizmor" }]
 
 [[repos]]
