@@ -1,0 +1,70 @@
+minimum_prek_version = "0.6.1"
+
+[update]
+cooldown_days = 7
+freeze = true
+include_tags = "v*"
+exclude_tags = ["*-{alpha,beta,rc}*"]
+
+# TODO: remove after betterleaks cuts first stable version of v2.
+[update.repos."https://github.com/betterleaks/betterleaks"]
+include_tags = "v2.*"
+exclude_tags = ""
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "check-case-conflict" },
+  { id = "check-signed-commit" },
+]
+
+# Requires Go to build betterleaks from source.
+[[repos]]
+repo = "https://github.com/betterleaks/betterleaks"
+rev = "472d691343d43967d64a7f53677ec906a6aef8fa" # frozen: v2.0.0-rc.21
+hooks = [{ id = "betterleaks" }]
+
+# NOTE: kingfisher-auto hook uses scripts/kingfisher-pre-commit-auto.sh
+# for installing pre-built binary of kingfisher from GitHub releases,
+# without doing any checksum nor signature-based verification.
+# Therefore, management of kingfisher installation outside prek
+# looks as a safer choice.
+
+# TODO: Consider https://pypi.org/project/kingfisher-bin as a solution.
+# zizmor uses the same approach which needs a dedicated git repository.
+# [[repos]]
+# repo = "https://github.com/mongodb/kingfisher"
+# rev = "6ca999982326b786437f7975e8fb58d136d4e09a" # frozen: v2.22.0
+# hooks = [{ id = "kingfisher" }]
+
+# Requires uv or pip to install https://pypi.org/project/zizmor.
+[[repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8" # frozen: v1.33.1
+hooks = [{ id = "zizmor" }]
+
+# Requires Go to build actionlint from source.
+[[repos]]
+repo = "https://github.com/rhysd/actionlint"
+rev = "914e7df21a07ef503a81201c76d2b11c789d3fca" # frozen: v1.7.12
+hooks = [
+  {
+    id = "actionlint",
+    additional_dependencies = [
+      "github.com/wasilibs/go-shellcheck/cmd/shellcheck@767a7e958b724863f7d32f86b9faed855be69f51", # not managed by prek: v0.12.0
+    ],
+  },
+]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "gh-actions-lock",
+    name = "Offline lockfile coverage check",
+    language = "system",
+    entry = "gh actions-lock --verify-local",
+  },
+]
