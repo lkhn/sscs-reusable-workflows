@@ -22,6 +22,6 @@ jobs:
         uses: github/gh-actions-lock@5fa07d19c267d19e29f4341f10fdf7f516375038 # verify/v0.5.1
 
       - name: Install and run prek
-        uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
+        uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # v3.1.3
         with:
           extra-args: "--all-files --skip gh-actions-lock"
